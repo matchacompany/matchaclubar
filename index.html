@@ -540,7 +540,7 @@
           <!-- Matcha ceremonial -->
           <button
             type="button"
-            data-pick-flavor="Matcha ceremonial clásico"
+            data-pick-flavor="Classic matcha"
             class="link-card text-left bg-paper hover:bg-matcha-soft/60 border border-line rounded-xl p-3 cursor-pointer"
           >
             <div class="flex items-center justify-between gap-1 mb-0.5">
@@ -798,8 +798,8 @@
           `Sabor: ${flavorVal}.`,
         ];
         if (nameVal) parts.push(`Nombre: ${nameVal}.`);
-        if (dateVal) parts.push(`Fecha / cantidad: ${dateVal}.`);
-        if (notesVal) parts.push(`Zona / notas: ${notesVal}.`);
+        if (dateVal) parts.push(`cantidad: ${dateVal}.`);
+        if (notesVal) parts.push(`Zona / notas (opcional): ${notesVal}.`);
         parts.push('(Zona Norte, Buenos Aires)');
 
         return parts.join(' ');
@@ -824,17 +824,7 @@
         instagramCardLink.href = sanitizeHttpUrl(state.igUrl, defaults.igUrl);
       }
 
-      function setEditMode(enabled) {
-        isEditing = enabled;
-        document.body.classList.toggle('edit-mode', enabled);
-        editModeToggleBtn.setAttribute('aria-pressed', String(enabled));
-        editModeLabel.textContent = enabled ? 'Editando' : 'Editar página';
-        statusText.textContent = enabled ? 'Editando · Guardado local' : 'Linktree activo · @matchaclub.ar';
-
-        document.querySelectorAll('[data-editable]').forEach((el) => {
-          el.setAttribute('contenteditable', enabled ? 'true' : 'false');
-        });
-      }
+ 
 
       // Inline editing listeners
       document.querySelectorAll('[data-editable]').forEach((el) => {
@@ -977,25 +967,7 @@
       });
 
       // Event waitlist submission
-      const eventWaitlistForm = document.getElementById('eventWaitlistForm');
-      const waitlistName = document.getElementById('waitlistName');
-      const waitlistContact = document.getElementById('waitlistContact');
-      const eventWaitlistMsg = document.getElementById('eventWaitlistMsg');
 
-      eventWaitlistForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameVal = waitlistName.value.trim();
-        const contactVal = waitlistContact.value.trim();
-        if (!nameVal || !contactVal) {
-          eventWaitlistMsg.textContent = 'Completá tu nombre y @instagram o WhatsApp.';
-          eventWaitlistMsg.classList.remove('hidden');
-          return;
-        }
-        eventWaitlistMsg.textContent = `¡Listo, ${nameVal}! Quedaste anotado/a para el próximo pop-up en Zona Norte.`;
-        eventWaitlistMsg.classList.remove('hidden');
-        eventWaitlistForm.reset();
-        showToast('Anotado en la lista de eventos');
-      });
 
       // Shop / home ritual waitlist submission
       const shopWaitlistForm = document.getElementById('shopWaitlistForm');
